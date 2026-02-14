@@ -1,0 +1,1 @@
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program obj/ada_overhead_tests verify reset exit"

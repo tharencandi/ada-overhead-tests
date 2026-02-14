@@ -1,0 +1,40 @@
+with "Ada_Drivers_Library/ada_drivers_library.gpr";
+
+project ada_overhead_tests is
+
+   for Languages use ("Ada");
+   --for Target use "arm-eabi";  -- or arm-none-eabi?
+   for Target use Ada_Drivers_Library'Target;
+   -- for Runtime ("Ada") use "embedded-stm32f429disco";  -- "embedded-stm32f429disco"; -- whihc uses ravenscar
+   for Runtime ("Ada") use Ada_Drivers_Library'Runtime ("Ada");
+   
+   for Source_Dirs use ("src");
+   for Main use ("ada_overhead_tests.adb");
+   
+   for Object_Dir use "obj";
+
+   -- package Compiler is
+   --    for Default_Switches ("Ada") 
+   --    use ("-gnatwa", "-gnatyabcdefhiIklnprsSuxt", "-gnat2022");
+   -- end Compiler;
+   -- package Compiler renames Ada_Drivers_Library.Compiler;
+   package Compiler is
+      for Default_Switches ("Ada") 
+      use Ada_Drivers_Library.Compiler'Default_Switches ("Ada") & ("-gnat2022") & ("-g");
+   end Compiler;
+   -- package Compiler renames Ada_Drivers_Library.Compiler;
+
+
+   -- package Builder is
+   --    for Default_Switches ("Ada") use ("-g");
+   -- end Builder;   
+
+   -- package Scenario is
+   -- -- The Alire 'run' command will execute this
+   --    for run_args ("run") use ("openocd", "-s", "/usr/share/openocd/scripts", "-f", "interface/stlink.cfg", "-f", "target/stm32f4x.cfg", "-c", "program build/main.elf verify reset halt", "-c", "exit");
+   -- end Scenario;
+   -- package Ide is
+   --    for Program_Path ("openocd") use "/usr/bin/openocd";
+   -- end Ide;
+
+end ada_overhead_tests;

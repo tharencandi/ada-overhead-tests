@@ -1,0 +1,14 @@
+name = "ada_overhead_tests"
+description = "ada ravenscare ISR and context switch latency benchmark"
+version = "0.1.0-dev"
+
+authors = ["Tharen Candi"]
+maintainers = ["Tharen Candi <candi.tharen@gmail.com>"]
+maintainers-logins = ["tharencandi"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = ""
+tags = []
+
+executables = ["ada_overhead_tests"]
+
+project-files = ["ada_overhead_tests.gpr"]
