@@ -1,0 +1,6 @@
+{
+  "context_switch": "system__bb__cpu_primitives__context_switch",
+  "pend_sv_handler": "__gnat_pend_sv_trap",
+  "interrupt_handler": "__gnat_irq_trap",
+  "sys_tick_handler": "__gnat_sys_tick_trap"
+}

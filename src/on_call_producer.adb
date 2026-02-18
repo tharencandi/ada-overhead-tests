@@ -2,8 +2,9 @@ with Ada.Synchronous_Task_Control; use Ada.Synchronous_Task_Control;
 
 package body On_Call_Producer is
 
-   task On_Call_Producer
-     with Priority => 6;
+    task On_Call_Producer
+       with Priority => 6,
+               Storage_Size => 512;
 
    task body On_Call_Producer is
    begin

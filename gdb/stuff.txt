@@ -1,0 +1,249 @@
+For help, type "help".
+Type "apropos word" to search for commands related to "word".
+(gdb) file obj/ada_real_time_evaluation
+Reading symbols from obj/ada_real_time_evaluation...
+(gdb) set pagination off
+set disassemble-next-line on
+set print asm-demangle on
+set language ada
+"on" or "off" expected.
+(gdb) set pagination off
+(gdb) set disassembl-next-line on
+No definition of "disassembl" in current context.
+(gdb) set disassemble-next-line on
+(gdb) set print asm-demangle on
+(gdb) set language ada
+(gdb) info address system__bb__cpu_primitives__context_switch_trigger__trigger_context_switch
+Symbol "system.bb.cpu_primitives.context_switch_trigger.trigger_context_switch" is at 0x8056bd8 in a file compiled without debugging.
+(gdb) info address __gnat_pend_sv_trap
+Symbol "<__gnat_pend_sv_trap>" is at 0x8056bec in a file compiled without debugging.
+(gdb) info address __gnat_irq_trap
+Symbol "<__gnat_irq_trap>" is at 0x8055c3c in a file compiled without debugging.
+(gdb) info address __gnat_sys_tick_trap
+Symbol "<__gnat_sys_tick_trap>" is at 0x8055c94 in a file compiled without debugging.
+(gdb) disassemble system__bb__cpu_primitives__context_switch_trigger__trigger_context_switch
+Dump of assembler code for function system.bb.cpu_primitives.context_switch_trigger.trigger_context_switch:
+   0x08056bd8 <+0>:	mov.w	r3, #3758153728	@ 0xe000e000
+   0x08056bdc <+4>:	mov.w	r2, #268435456	@ 0x10000000
+   0x08056be0 <+8>:	str.w	r2, [r3, #3332]	@ 0xd04
+   0x08056be4 <+12>:	dsb	sy
+   0x08056be8 <+16>:	bx	lr
+End of assembler dump.
+(gdb) disassemble __gnat_pend_sv_trap
+Dump of assembler code for function __gnat_pend_sv_trap:
+   0x08056bec <+0>:	ldr	r2, [pc, #60]	@ (0x8056c2c)
+   0x08056bee <+2>:	mrs	r12, PSP
+   0x08056bf2 <+6>:	ldr	r3, [r2, #0]
+   0x08056bf4 <+8>:	tst.w	lr, #16
+   0x08056bf8 <+12>:	itte	eq
+   0x08056bfa <+14>:	vstmdbeq	r12!, {s16-s31}
+   0x08056bfe <+18>:	addeq.w	r12, r12, #1
+   0x08056c02 <+22>:	subne.w	lr, lr, #16
+   0x08056c06 <+26>:	stmia.w	r3, {r4, r5, r6, r7, r8, r9, r10, r11, r12}
+   0x08056c0a <+30>:	ldr	r3, [pc, #36]	@ (0x8056c30)
+   0x08056c0c <+32>:	ldr	r3, [r3, #0]
+   0x08056c0e <+34>:	str	r3, [r2, #0]
+   0x08056c10 <+36>:	ldmia.w	r3, {r4, r5, r6, r7, r8, r9, r10, r11, r12}
+   0x08056c14 <+40>:	tst.w	r12, #1
+   0x08056c18 <+44>:	itte	ne
+   0x08056c1a <+46>:	subne.w	r12, r12, #1
+   0x08056c1e <+50>:	vldmiane	r12!, {s16-s31}
+   0x08056c22 <+54>:	addeq.w	lr, lr, #16
+   0x08056c26 <+58>:	msr	PSP, r12
+   0x08056c2a <+62>:	bx	lr
+End of assembler dump.
+(gdb) disassemble __gnat_irq_trap
+Dump of assembler code for function __gnat_irq_trap:
+   0x08055c3c <+0>:	push	{r3, lr}
+   0x08055c3e <+2>:	ldr	r3, [pc, #56]	@ (0x8055c78 <__gnat_irq_trap+60>)
+   0x08055c40 <+4>:	movs	r0, #16
+   0x08055c42 <+6>:	ldr	r3, [r3, #64]	@ 0x40
+   0x08055c44 <+8>:	blx	r3
+   0x08055c46 <+10>:	ldr	r2, [pc, #52]	@ (0x8055c7c <__gnat_irq_trap+64>)
+   0x08055c48 <+12>:	ldr	r3, [pc, #52]	@ (0x8055c80 <__gnat_irq_trap+68>)
+   0x08055c4a <+14>:	ldr	r1, [r2, #0]
+   0x08055c4c <+16>:	ldr	r2, [r3, #0]
+   0x08055c4e <+18>:	cmp	r1, r2
+   0x08055c50 <+20>:	beq.n	0x8055c58 <__gnat_irq_trap+28>
+   0x08055c52 <+22>:	bl	0x8056bd8 <system.bb.cpu_primitives.context_switch_trigger.trigger_context_switch>
+   0x08055c56 <+26>:	ldr	r3, [pc, #40]	@ (0x8055c80 <__gnat_irq_trap+68>)
+   0x08055c58 <+28>:	ldr	r3, [r3, #0]
+   0x08055c5a <+30>:	ldr	r3, [r3, #52]	@ 0x34
+   0x08055c5c <+32>:	sub.w	r2, r3, #241	@ 0xf1
+   0x08055c60 <+36>:	cmp	r2, #14
+   0x08055c62 <+38>:	ittte	ls
+   0x08055c64 <+40>:	negls	r3, r3
+   0x08055c66 <+42>:	lslls	r3, r3, #4
+   0x08055c68 <+44>:	uxtbls	r3, r3
+   0x08055c6a <+46>:	movhi	r3, #0
+   0x08055c6c <+48>:	msr	BASEPRI, r3
+   0x08055c70 <+52>:	cpsie	i
+   0x08055c72 <+54>:	isb	sy
+   0x08055c76 <+58>:	pop	{r3, pc}
+   0x08055c78 <+60>:	str	r2, [sp, #480]	@ 0x1e0
+   0x08055c7a <+62>:	movs	r0, #0
+   0x08055c7c <+64>:	lsls	r4, r7, #29
+   0x08055c7e <+66>:	movs	r0, #0
+   0x08055c80 <+68>:	lsls	r0, r0, #30
+   0x08055c82 <+70>:	movs	r0, #0
+End of assembler dump.
+(gdb) disassemble __gnat_sys_tick_trap
+Dump of assembler code for function __gnat_sys_tick_trap:
+   0x08055c94 <+0>:	push	{r3, lr}
+   0x08055c96 <+2>:	bl	0x8055850 <system.bb.board_support.time.read_clock>
+   0x08055c9a <+6>:	ldr	r2, [pc, #76]	@ (0x8055ce8 <__gnat_sys_tick_trap+84>)
+   0x08055c9c <+8>:	ldr	r3, [r2, #0]
+   0x08055c9e <+10>:	subs	r3, r3, r0
+   0x08055ca0 <+12>:	cmp	r3, #0
+   0x08055ca2 <+14>:	bge.n	0x8055ce4 <__gnat_sys_tick_trap+80>
+   0x08055ca4 <+16>:	add.w	r0, r0, #2147483648	@ 0x80000000
+   0x08055ca8 <+20>:	subs	r0, #1
+   0x08055caa <+22>:	ldr	r3, [pc, #64]	@ (0x8055cec <__gnat_sys_tick_trap+88>)
+   0x08055cac <+24>:	str	r0, [r2, #0]
+   0x08055cae <+26>:	ldr	r3, [r3, #60]	@ 0x3c
+   0x08055cb0 <+28>:	movs	r0, #15
+   0x08055cb2 <+30>:	blx	r3
+   0x08055cb4 <+32>:	ldr	r2, [pc, #56]	@ (0x8055cf0 <__gnat_sys_tick_trap+92>)
+   0x08055cb6 <+34>:	ldr	r3, [pc, #60]	@ (0x8055cf4 <__gnat_sys_tick_trap+96>)
+   0x08055cb8 <+36>:	ldr	r1, [r2, #0]
+   0x08055cba <+38>:	ldr	r2, [r3, #0]
+   0x08055cbc <+40>:	cmp	r1, r2
+   0x08055cbe <+42>:	beq.n	0x8055cc6 <__gnat_sys_tick_trap+50>
+   0x08055cc0 <+44>:	bl	0x8056bd8 <system.bb.cpu_primitives.context_switch_trigger.trigger_context_switch>
+   0x08055cc4 <+48>:	ldr	r3, [pc, #44]	@ (0x8055cf4 <__gnat_sys_tick_trap+96>)
+   0x08055cc6 <+50>:	ldr	r3, [r3, #0]
+   0x08055cc8 <+52>:	ldr	r3, [r3, #52]	@ 0x34
+   0x08055cca <+54>:	sub.w	r2, r3, #241	@ 0xf1
+   0x08055cce <+58>:	cmp	r2, #14
+   0x08055cd0 <+60>:	ittte	ls
+   0x08055cd2 <+62>:	negls	r3, r3
+   0x08055cd4 <+64>:	lslls	r3, r3, #4
+   0x08055cd6 <+66>:	uxtbls	r3, r3
+   0x08055cd8 <+68>:	movhi	r3, #0
+   0x08055cda <+70>:	msr	BASEPRI, r3
+   0x08055cde <+74>:	cpsie	i
+   0x08055ce0 <+76>:	isb	sy
+   0x08055ce4 <+80>:	pop	{r3, pc}
+   0x08055ce6 <+82>:	nop
+   0x08055ce8 <+84>:	str	r2, [sp, #464]	@ 0x1d0
+   0x08055cea <+86>:	movs	r0, #0
+   0x08055cec <+88>:	str	r2, [sp, #480]	@ 0x1e0
+   0x08055cee <+90>:	movs	r0, #0
+   0x08055cf0 <+92>:	lsls	r4, r7, #29
+   0x08055cf2 <+94>:	movs	r0, #0
+   0x08055cf4 <+96>:	lsls	r0, r0, #30
+   0x08055cf6 <+98>:	movs	r0, #0
+End of assembler dump.
+(gdb) disassemble /s system__bb__cpu_primitives__context_switch_trigger__trigger_context_switch
+Dump of assembler code for function system.bb.cpu_primitives.context_switch_trigger.trigger_context_switch:
+   0x08056bd8 <+0>:	mov.w	r3, #3758153728	@ 0xe000e000
+   0x08056bdc <+4>:	mov.w	r2, #268435456	@ 0x10000000
+   0x08056be0 <+8>:	str.w	r2, [r3, #3332]	@ 0xd04
+   0x08056be4 <+12>:	dsb	sy
+   0x08056be8 <+16>:	bx	lr
+End of assembler dump.
+(gdb) disassemble /s __gnat_pend_sv_trap
+Dump of assembler code for function __gnat_pend_sv_trap:
+   0x08056bec <+0>:	ldr	r2, [pc, #60]	@ (0x8056c2c)
+   0x08056bee <+2>:	mrs	r12, PSP
+   0x08056bf2 <+6>:	ldr	r3, [r2, #0]
+   0x08056bf4 <+8>:	tst.w	lr, #16
+   0x08056bf8 <+12>:	itte	eq
+   0x08056bfa <+14>:	vstmdbeq	r12!, {s16-s31}
+   0x08056bfe <+18>:	addeq.w	r12, r12, #1
+   0x08056c02 <+22>:	subne.w	lr, lr, #16
+   0x08056c06 <+26>:	stmia.w	r3, {r4, r5, r6, r7, r8, r9, r10, r11, r12}
+   0x08056c0a <+30>:	ldr	r3, [pc, #36]	@ (0x8056c30)
+   0x08056c0c <+32>:	ldr	r3, [r3, #0]
+   0x08056c0e <+34>:	str	r3, [r2, #0]
+   0x08056c10 <+36>:	ldmia.w	r3, {r4, r5, r6, r7, r8, r9, r10, r11, r12}
+   0x08056c14 <+40>:	tst.w	r12, #1
+   0x08056c18 <+44>:	itte	ne
+   0x08056c1a <+46>:	subne.w	r12, r12, #1
+   0x08056c1e <+50>:	vldmiane	r12!, {s16-s31}
+   0x08056c22 <+54>:	addeq.w	lr, lr, #16
+   0x08056c26 <+58>:	msr	PSP, r12
+   0x08056c2a <+62>:	bx	lr
+End of assembler dump.
+(gdb) disassemble /s __gnat_irq_trap
+Dump of assembler code for function __gnat_irq_trap:
+   0x08055c3c <+0>:	push	{r3, lr}
+   0x08055c3e <+2>:	ldr	r3, [pc, #56]	@ (0x8055c78 <__gnat_irq_trap+60>)
+   0x08055c40 <+4>:	movs	r0, #16
+   0x08055c42 <+6>:	ldr	r3, [r3, #64]	@ 0x40
+   0x08055c44 <+8>:	blx	r3
+   0x08055c46 <+10>:	ldr	r2, [pc, #52]	@ (0x8055c7c <__gnat_irq_trap+64>)
+   0x08055c48 <+12>:	ldr	r3, [pc, #52]	@ (0x8055c80 <__gnat_irq_trap+68>)
+   0x08055c4a <+14>:	ldr	r1, [r2, #0]
+   0x08055c4c <+16>:	ldr	r2, [r3, #0]
+   0x08055c4e <+18>:	cmp	r1, r2
+   0x08055c50 <+20>:	beq.n	0x8055c58 <__gnat_irq_trap+28>
+   0x08055c52 <+22>:	bl	0x8056bd8 <system.bb.cpu_primitives.context_switch_trigger.trigger_context_switch>
+   0x08055c56 <+26>:	ldr	r3, [pc, #40]	@ (0x8055c80 <__gnat_irq_trap+68>)
+   0x08055c58 <+28>:	ldr	r3, [r3, #0]
+   0x08055c5a <+30>:	ldr	r3, [r3, #52]	@ 0x34
+   0x08055c5c <+32>:	sub.w	r2, r3, #241	@ 0xf1
+   0x08055c60 <+36>:	cmp	r2, #14
+   0x08055c62 <+38>:	ittte	ls
+   0x08055c64 <+40>:	negls	r3, r3
+   0x08055c66 <+42>:	lslls	r3, r3, #4
+   0x08055c68 <+44>:	uxtbls	r3, r3
+   0x08055c6a <+46>:	movhi	r3, #0
+   0x08055c6c <+48>:	msr	BASEPRI, r3
+   0x08055c70 <+52>:	cpsie	i
+   0x08055c72 <+54>:	isb	sy
+   0x08055c76 <+58>:	pop	{r3, pc}
+   0x08055c78 <+60>:	str	r2, [sp, #480]	@ 0x1e0
+   0x08055c7a <+62>:	movs	r0, #0
+   0x08055c7c <+64>:	lsls	r4, r7, #29
+   0x08055c7e <+66>:	movs	r0, #0
+   0x08055c80 <+68>:	lsls	r0, r0, #30
+   0x08055c82 <+70>:	movs	r0, #0
+End of assembler dump.
+(gdb) disassemble /s __gnat_sys_tick_trap
+Dump of assembler code for function __gnat_sys_tick_trap:
+   0x08055c94 <+0>:	push	{r3, lr}
+   0x08055c96 <+2>:	bl	0x8055850 <system.bb.board_support.time.read_clock>
+   0x08055c9a <+6>:	ldr	r2, [pc, #76]	@ (0x8055ce8 <__gnat_sys_tick_trap+84>)
+   0x08055c9c <+8>:	ldr	r3, [r2, #0]
+   0x08055c9e <+10>:	subs	r3, r3, r0
+   0x08055ca0 <+12>:	cmp	r3, #0
+   0x08055ca2 <+14>:	bge.n	0x8055ce4 <__gnat_sys_tick_trap+80>
+   0x08055ca4 <+16>:	add.w	r0, r0, #2147483648	@ 0x80000000
+   0x08055ca8 <+20>:	subs	r0, #1
+   0x08055caa <+22>:	ldr	r3, [pc, #64]	@ (0x8055cec <__gnat_sys_tick_trap+88>)
+   0x08055cac <+24>:	str	r0, [r2, #0]
+   0x08055cae <+26>:	ldr	r3, [r3, #60]	@ 0x3c
+   0x08055cb0 <+28>:	movs	r0, #15
+   0x08055cb2 <+30>:	blx	r3
+   0x08055cb4 <+32>:	ldr	r2, [pc, #56]	@ (0x8055cf0 <__gnat_sys_tick_trap+92>)
+   0x08055cb6 <+34>:	ldr	r3, [pc, #60]	@ (0x8055cf4 <__gnat_sys_tick_trap+96>)
+   0x08055cb8 <+36>:	ldr	r1, [r2, #0]
+   0x08055cba <+38>:	ldr	r2, [r3, #0]
+   0x08055cbc <+40>:	cmp	r1, r2
+   0x08055cbe <+42>:	beq.n	0x8055cc6 <__gnat_sys_tick_trap+50>
+   0x08055cc0 <+44>:	bl	0x8056bd8 <system.bb.cpu_primitives.context_switch_trigger.trigger_context_switch>
+   0x08055cc4 <+48>:	ldr	r3, [pc, #44]	@ (0x8055cf4 <__gnat_sys_tick_trap+96>)
+   0x08055cc6 <+50>:	ldr	r3, [r3, #0]
+   0x08055cc8 <+52>:	ldr	r3, [r3, #52]	@ 0x34
+   0x08055cca <+54>:	sub.w	r2, r3, #241	@ 0xf1
+   0x08055cce <+58>:	cmp	r2, #14
+   0x08055cd0 <+60>:	ittte	ls
+   0x08055cd2 <+62>:	negls	r3, r3
+   0x08055cd4 <+64>:	lslls	r3, r3, #4
+   0x08055cd6 <+66>:	uxtbls	r3, r3
+   0x08055cd8 <+68>:	movhi	r3, #0
+   0x08055cda <+70>:	msr	BASEPRI, r3
+   0x08055cde <+74>:	cpsie	i
+   0x08055ce0 <+76>:	isb	sy
+   0x08055ce4 <+80>:	pop	{r3, pc}
+   0x08055ce6 <+82>:	nop
+   0x08055ce8 <+84>:	str	r2, [sp, #464]	@ 0x1d0
+   0x08055cea <+86>:	movs	r0, #0
+   0x08055cec <+88>:	str	r2, [sp, #480]	@ 0x1e0
+   0x08055cee <+90>:	movs	r0, #0
+   0x08055cf0 <+92>:	lsls	r4, r7, #29
+   0x08055cf2 <+94>:	movs	r0, #0
+   0x08055cf4 <+96>:	lsls	r0, r0, #30
+   0x08055cf6 <+98>:	movs	r0, #0
+End of assembler dump.
